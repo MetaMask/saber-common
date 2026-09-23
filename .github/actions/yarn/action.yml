@@ -4,7 +4,7 @@ description: Sets up the Yarn, the Yarn Cache, and installs
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v2
+    - uses: actions/setup-node@7c12f8017d5436eb855f1ed4399f037a36fbd9e8 # v2.5.2
       with:
         node-version: "14"
     - name: Get yarn cache directory path
@@ -12,7 +12,7 @@ runs:
       run: echo "::set-output name=dir::$(yarn config get cacheFolder)"
       shell: bash
     - name: Yarn Cache
-      uses: actions/cache@v2
+      uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2
       with:
         path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
         key: ${{ runner.os }}-modules-${{ hashFiles('**/yarn.lock') }}
